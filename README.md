@@ -111,14 +111,26 @@
   </a>
 </p>
 
-<!--- stats & Languages (Auto-updated via GitHub Actions) -->
+<!--- stats & Trophy (start) -->
 <p align="center">
-  <img src="./github-metrics.svg" alt="Keshan's GitHub Stats & Languages" />
-</p>
+  <!--- stats (start) -->
+<table align="center">
+<tr border="none">
+<td width="50%" align="center">
+  
+  <img align="center" src="./profile/stats.svg" />
+  <br></br>
+  <img title="🔥 Get streak stats for your profile at git.io/streak-stats" alt="Mark streak" src="https://streak-stats.demolab.com?user=keshandinith4&theme=dark&hide_border=false&cache_seconds=1800" /> 
+</td>
 
-<p align="center">
-  <img title="🔥 Get streak stats for your profile at git.io/streak-stats" alt="Mark streak" src="https://streak-stats.demolab.com?user=keshandinith4&theme=dark&hide_border=false&cache_seconds=1800" />
-</p>
+<td width="50%" align="center">
+
+  <img align="center" src="./profile/top-langs.svg" />
+  
+</td>
+</tr>
+</table>
+<!--- stats (end) -->
 
 <!--- trophy (start) -->
 <div align="center">
