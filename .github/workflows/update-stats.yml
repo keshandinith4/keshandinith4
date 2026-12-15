@@ -2,6 +2,7 @@ name: Update GitHub Stats & Languages
 
 on:
   schedule:
+    # සෑම පැය 3කට වරක් auto update වේ
     - cron: "0 */3 * * *"
   workflow_dispatch:
   push:
@@ -16,19 +17,28 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate GitHub Stats & Top Languages (Including Private)
-        uses: lowlighter/metrics@latest
+      - name: Generate GitHub Stats Card
+        uses: anuraghazra/github-readme-stats@master
         with:
-          token: ${{ secrets.GH_TOKEN }}
-          user: keshandinith4
-          template: classic
-          base: header, activity, community, repositories, metadata
-          config_timezone: Asia/Colombo
-          plugin_languages: yes
-          plugin_languages_limit: 8
-          plugin_languages_indepth: yes
-          plugin_isocalendar: yes
-          plugin_lines: yes
-          repositories_affiliations: owner
-          config_output: svg
-          filename: github-metrics.svg
+          username: keshandinith4
+          github_token: ${{ secrets.GH_TOKEN }}
+          theme: dark
+          show_icons: true
+          count_private: true
+          path: profile/stats.svg
+
+      - name: Generate Top Languages Card (Including Private Repos)
+        uses: anuraghazra/github-readme-stats@master
+        with:
+          username: keshandinith4
+          github_token: ${{ secrets.GH_TOKEN }}
+          card: top-langs
+          theme: dark
+          langs_count: 8
+          path: profile/top-langs.svg
+
+      - name: Commit & Push Generated Cards
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Update GitHub stats and top languages cards"
+          file_pattern: "profile/*.svg"
