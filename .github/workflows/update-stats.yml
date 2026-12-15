@@ -2,7 +2,6 @@ name: Update GitHub Stats & Languages
 
 on:
   schedule:
-    # සෑම පැය 3කට වරක් auto update වේ
     - cron: "0 */3 * * *"
   workflow_dispatch:
   push:
@@ -14,27 +13,52 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout repository
+      - name: Checkout profile repository
         uses: actions/checkout@v4
 
-      - name: Generate GitHub Stats Card
-        uses: rickstaa/action-readme-stats@v1
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          token: ${{ secrets.GH_TOKEN }}
-          card: stats
-          options: "username=keshandinith4&theme=dark&show_icons=true&count_private=true"
-          path: profile/stats.svg
+          node-version: "20"
 
-      - name: Generate Top Languages Card (Including Private Repos)
-        uses: rickstaa/action-readme-stats@v1
-        with:
-          token: ${{ secrets.GH_TOKEN }}
-          card: top-langs
-          options: "username=keshandinith4&theme=dark&langs_count=8"
-          path: profile/top-langs.svg
+      - name: Clone official github-readme-stats
+        run: git clone --depth 1 https://github.com/anuraghazra/github-readme-stats.git /tmp/grs
+
+      - name: Install dependencies
+        working-directory: /tmp/grs
+        run: npm ci --omit=dev
+
+      - name: Generate Stats & Top Languages SVGs (Including Private Repos)
+        working-directory: /tmp/grs
+        env:
+          PAT_1: ${{ secrets.GH_TOKEN }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/profile"
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import statsCard from "./api/index.js";
+            import langCard from "./api/top-langs.js";
+
+            const mockRes = (filePath) => ({
+              setHeader: () => {},
+              send: (svg) => fs.writeFileSync(filePath, svg),
+            });
+
+            await statsCard(
+              { query: { username: "keshandinith4", theme: "dark", show_icons: "true", count_private: "true" } },
+              mockRes(process.env.GITHUB_WORKSPACE + "/profile/stats.svg")
+            );
+
+            await langCard(
+              { query: { username: "keshandinith4", theme: "dark", langs_count: "8" } },
+              mockRes(process.env.GITHUB_WORKSPACE + "/profile/top-langs.svg")
+            );
+          '
 
       - name: Commit & Push Generated Cards
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "Update GitHub stats and top languages cards"
-          file_pattern: "profile/*.svg"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add profile/stats.svg profile/top-langs.svg
+          git diff --staged --quiet || git commit -m "Update GitHub stats and top languages cards"
+          git push
