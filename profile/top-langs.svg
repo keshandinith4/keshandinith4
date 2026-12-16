@@ -122,11 +122,11 @@
       <g transform="translate(0, 0)">
     <g class="stagger" style="animation-delay: 450ms">
       <text data-testid="lang-name" x="2" y="15" class="lang-name">JavaScript</text>
-      <text x="215" y="34" class="lang-name">77.44%</text>
+      <text x="215" y="34" class="lang-name">77.43%</text>
       
     <svg width="205" x="0" y="25">
       <rect rx="5" ry="5" x="0" y="0" width="205" height="8" fill="#ddd"></rect>
-      <svg data-testid="lang-progress" width="77.43515190454663%">
+      <svg data-testid="lang-progress" width="77.43453364783048%">
         <rect
             height="8"
             fill="#f1e05a"
@@ -145,7 +145,7 @@
       
     <svg width="205" x="0" y="25">
       <rect rx="5" ry="5" x="0" y="0" width="205" height="8" fill="#ddd"></rect>
-      <svg data-testid="lang-progress" width="9.220153855372436%">
+      <svg data-testid="lang-progress" width="9.220406479366224%">
         <rect
             height="8"
             fill="#e34c26"
@@ -164,7 +164,7 @@
       
     <svg width="205" x="0" y="25">
       <rect rx="5" ry="5" x="0" y="0" width="205" height="8" fill="#ddd"></rect>
-      <svg data-testid="lang-progress" width="4.806560798158078%">
+      <svg data-testid="lang-progress" width="4.8066924936378115%">
         <rect
             height="8"
             fill="#4F5D95"
@@ -183,7 +183,7 @@
       
     <svg width="205" x="0" y="25">
       <rect rx="5" ry="5" x="0" y="0" width="205" height="8" fill="#ddd"></rect>
-      <svg data-testid="lang-progress" width="3.967951450946953%">
+      <svg data-testid="lang-progress" width="3.968060169278384%">
         <rect
             height="8"
             fill="#3178c6"
@@ -202,7 +202,7 @@
       
     <svg width="205" x="0" y="25">
       <rect rx="5" ry="5" x="0" y="0" width="205" height="8" fill="#ddd"></rect>
-      <svg data-testid="lang-progress" width="2.075185067016696%">
+      <svg data-testid="lang-progress" width="2.075241925237036%">
         <rect
             height="8"
             fill="#c6538c"
