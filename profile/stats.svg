@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Keshan Jayaweera's GitHub Stats, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 53, Total Commits  (last year) : 1472, Total PRs: 526, Total Issues: 2, Contributed to (last year): 14</desc>
+        <desc id="descId">Total Stars Earned: 53, Total Commits  (last year) : 1478, Total PRs: 528, Total Issues: 2, Contributed to (last year): 14</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 92.64810094196876;
+        stroke-dashoffset: 92.63526131222734;
       }
     }
   
@@ -192,7 +192,7 @@
         x="219.01"
         y="12.5"
         data-testid="prs"
-      >526</text>
+      >528</text>
     </g>
   </g><g transform="translate(0, 75)">
     <g class="stagger" style="animation-delay: 900ms" transform="translate(25, 0)">
